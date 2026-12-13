@@ -1,4 +1,6 @@
 #pragma once
+#include "fslog.h"
+
 class Process
 {
 private:
@@ -12,12 +14,14 @@ private:
 	condition_variable _cv;
 	string _stdoutbuffer;
 	bool _running;
-	mutex _logmutex;
 	bool _debug;
 public:
 	Process(string command, string environment, bool debug);
 	~Process();
 	bool start();
+	bool running();
+	bool waitForExit(int milliseconds);
+	void kill();
 	void clearOutput();
 	bool waitForOutput();
 	bool waitForOutput(int seconds);
@@ -31,33 +35,15 @@ public:
 	{
 		if(!_debug)
 			return;
-
-		char path[MAX_PATH];
-		GetModuleFileNameA(NULL, path, sizeof(path));
-		for (size_t i = strlen(path) - 1; i > 0; i--) {
-			if (path[i] == '\\')
-				break;
-			path[i] = 0;
-		}
-		strcat_s(path, sizeof(path)-1, "debug.log");
-
-		time_t timer;
-    	char datetime[26];
-    	struct tm tm_info;
-
-    	timer = time(NULL);
-    	localtime_s(&tm_info, &timer);
-
-    	strftime(datetime, 26, "%Y-%m-%d %H:%M:%S", &tm_info);
-
-    	_logmutex.lock();
-		FILE *file = NULL;
-		fopen_s(&file, path, "a");
-		fprintf(file, "%s: ", datetime);
-		fprintf(file, format.c_str(), args...);
-		fputs("\n", file);
-		fclose(file);
-		_logmutex.unlock();
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-security"
+#pragma clang diagnostic ignored "-Wformat-nonliteral"
+#endif
+		fs_log(format.c_str(), args...);
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 	}
 private:
 	void readThread();

@@ -1,0 +1,9 @@
+LIBRARY dcxmtr
+EXPORTS
+    DCX_Startup
+    DCX_Authorize
+    DCX_UseCalibration
+    DCX_GetXYZ
+    DCX_Shutdown
+    DCX_GetDetailedError
+    DCX_ReadAmbientLightLevel

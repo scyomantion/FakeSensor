@@ -6,10 +6,31 @@ Process::Process(string command, string environment, bool debug) {
 	_environment = environment;
 	_running = false;
 	_debug = debug;
+	_hProcess = NULL;
+	_stdin = NULL;
+	_stdout = NULL;
+}
+
+bool Process::running() {
+	unique_lock<mutex> lock(_mutex);
+	return _running;
+}
+
+bool Process::waitForExit(int milliseconds) {
+	if (!_hProcess)
+		return true;
+	return WaitForSingleObject(_hProcess, milliseconds) == WAIT_OBJECT_0;
+}
+
+// Terminate the child process only, without joining the reader thread (safe in DllMain)
+void Process::kill() {
+	if (_hProcess)
+		TerminateProcess(_hProcess, (UINT)-1);
 }
 
 Process::~Process() {
-	TerminateProcess(_hProcess, -1);
+	if (_hProcess)
+		TerminateProcess(_hProcess, (UINT)-1);
 	try {
 		if (_thread.joinable())
 			_thread.join();
@@ -75,7 +96,11 @@ bool Process::start() {
 
 	 // If an error occurs, exit the application.
 	if (!bSuccess) {
-		debug("could not create process");
+		fs_log("CreateProcess failed (error %lu): %s", GetLastError(), _command.c_str());
+		CloseHandle(hChildStd_OUT_Rd);
+		CloseHandle(hChildStd_OUT_Wr);
+		CloseHandle(hChildStd_IN_Rd);
+		CloseHandle(hChildStd_IN_Wr);
 		return false;
 	}
 	debug("process created");

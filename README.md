@@ -6,6 +6,11 @@ the Spyder 4 or 5 Sensor. After replacement the
 software can use the ArgyllCMS so you can use
 many other Sensors.
 
+## JVC Projector Calibration Software 14 (Autocal) v2.0
+
+Autocal 14 v2.0 needs a stdcall `dc24mtr.dll` (Spyder PRO interface) instead of `dccmtr.dll`.
+See [AUTOCAL14.md](AUTOCAL14.md) for the background, installation, build and tests.
+
 ## Dependencies
 
 You need the ArgyllCMS on your Computer
@@ -27,7 +32,7 @@ Please note that this project is in alpha status.
 
 ## Issues
 
-If there is anything that does not work please raise an issue with and attach a debug.log. You can generate the debug.log by settings debug=1 in autocal.ini. The file is generated in the same folder as the other files.
+If there is anything that does not work please raise an issue with and attach a debug.log. The log is written to `%LOCALAPPDATA%\FakeSensor\debug.log`. Set debug=1 in autocal.ini to include the spotread output.
 
 ## Download
 
