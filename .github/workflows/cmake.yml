@@ -23,7 +23,7 @@ jobs:
         arch: [ x64, Win32 ]
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Configure CMake
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
@@ -41,7 +41,7 @@ jobs:
       run: ctest -C ${{env.BUILD_TYPE}}
       
     - name: Upload
-      uses: actions/upload-artifact@v1.0.0
+      uses: actions/upload-artifact@v4
       with:
         name: win-${{matrix.arch}}
         path: build/Release
