@@ -18,6 +18,7 @@ jobs:
     # See: https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
     runs-on: windows-latest
     strategy:
+      fail-fast: false
       matrix:
         # Win32 builds the 32-bit wrappers dcxmtr.dll / dc24mtr.dll for JVC Autocal 14
         arch: [ x64, Win32 ]
