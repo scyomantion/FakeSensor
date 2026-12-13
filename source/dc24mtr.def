@@ -1,0 +1,10 @@
+LIBRARY dc24mtr
+EXPORTS
+    DC24_Startup
+    DC24_Authorize
+    DC24_UseCalibration
+    DC24_GetXYZ
+    DC24_Shutdown
+    DC24_GetDetailedError
+    DC24_ReadAmbientLightLevel
+    DC24_HasHighBrightness

@@ -15,6 +15,8 @@
 #include <mutex>
 #include <vector>
 #include <condition_variable>
+#include <thread>
+#include <chrono>
 using namespace std;
 
 #endif //PCH_H
