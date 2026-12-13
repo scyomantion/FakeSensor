@@ -97,7 +97,7 @@ Tested build: **llvm-mingw** (no admin rights needed):
 
 Output in `build-mingw\`: `dcxmtr.dll`, `dc24mtr.dll`, `fake-spotread.exe` (spotread stand-in), `stackprobe.dll`, `AutocalSensorTest.exe`. The script checks the exported names (no `@N` decoration) and that only system DLLs are imported.
 
-CMake/MSVC: `cmake -A Win32` adds the targets `dcxmtr` and `dc24mtr` (names exported via `source/*.def`). The GitHub workflow builds x64 and Win32. This path has **not been tested locally**, only the MinGW build.
+CMake/MSVC: `cmake -A Win32` adds the targets `dcxmtr` and `dc24mtr` (names exported via `source/*.def`). The GitHub workflow builds x64 and Win32. The Win32 DLLs built by the workflow pass `AutocalSensorTest` with the spotread stand-in (stdcall, exports, error codes). The real Autocal run used the MinGW build.
 
 ## Test without an instrument
 
@@ -114,4 +114,4 @@ The test detects the interface from the exports. Part 1 uses `stackprobe.dll` to
 - JVC DLA-NZ900 (firmware 2.01), Projector Calibration Software 14 v2.0, Windows 11.
 - Instrument: X-Rite i1Display Pro OEM (EODIS3) via ArgyllCMS 3.5.0 `spotread`, with a CCMX made against an i1Pro 2.
 - Results: sensor detected as "Spyder", **Autocal gamma calibration completed** (log before, 3 x 20 gamma steps, calculation, upload to the projector, log after), 557 readings without error. About 0.7 s per reading on the alignment screen, 5 to 15 s per step during calibration (including Autocal's pattern changes). The result was verified independently over HDMI (gamma target 2.2 reached).
-- Not tested: Autocal colour calibration, other projector models, other instruments, the MSVC build.
+- Not tested: Autocal colour calibration, other projector models, other instruments. The MSVC build was only tested with the spotread stand-in, not with Autocal.
